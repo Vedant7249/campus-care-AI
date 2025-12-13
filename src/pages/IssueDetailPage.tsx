@@ -1,16 +1,20 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, MapPin, Clock, User, Building, MessageSquare, Send } from 'lucide-react';
+import { ArrowLeft, MapPin, Clock, User, Building, MessageSquare, Send, Sparkles, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useAuth } from '@/contexts/AuthContext';
 import { storageService } from '@/services/storage';
+import { generateIssueSolution } from '@/services/gemini-ai';
 import type { Issue, Comment, IssueStatus } from '@/types/types';
 
 const statusColors: Record<IssueStatus, string> = {
@@ -28,6 +32,9 @@ export default function IssueDetailPage() {
   const [comments, setComments] = useState<Comment[]>([]);
   const [newComment, setNewComment] = useState('');
   const [newStatus, setNewStatus] = useState<IssueStatus>('pending');
+  const [aiSuggestion, setAiSuggestion] = useState<string>('');
+  const [isGeneratingAI, setIsGeneratingAI] = useState(false);
+  const [showAISuggestion, setShowAISuggestion] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -80,6 +87,28 @@ export default function IssueDetailPage() {
     storageService.addNotification(notification);
 
     toast.success('Status updated successfully');
+  };
+
+  const handleGenerateAISolution = async () => {
+    if (!issue) return;
+
+    setIsGeneratingAI(true);
+    setShowAISuggestion(true);
+    setAiSuggestion('');
+
+    try {
+      const solution = await generateIssueSolution(issue, (progressText) => {
+        setAiSuggestion(progressText);
+      });
+
+      setAiSuggestion(solution);
+      toast.success('AI solution generated successfully');
+    } catch (error) {
+      toast.error('Failed to generate AI solution. Please try again.');
+      setShowAISuggestion(false);
+    } finally {
+      setIsGeneratingAI(false);
+    }
   };
 
   if (!issue) {
@@ -206,6 +235,80 @@ export default function IssueDetailPage() {
                 )}
               </div>
             </div>
+          </CardContent>
+        </Card>
+
+        {/* AI Solution Suggestion Card */}
+        <Card className="border-primary/50">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-primary" />
+                <CardTitle>AI Solution Suggestion</CardTitle>
+              </div>
+              {!showAISuggestion && (
+                <Button
+                  onClick={handleGenerateAISolution}
+                  disabled={isGeneratingAI}
+                  variant="outline"
+                  size="sm"
+                >
+                  {isGeneratingAI ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Generate Solution
+                    </>
+                  )}
+                </Button>
+              )}
+            </div>
+            <CardDescription>
+              Get AI-powered recommendations for resolving this issue
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {!showAISuggestion && !isGeneratingAI && (
+              <Alert>
+                <Sparkles className="w-4 h-4" />
+                <AlertTitle>AI-Powered Solutions</AlertTitle>
+                <AlertDescription>
+                  Click "Generate Solution" to get intelligent recommendations from Gemini AI,
+                  including root cause analysis, immediate actions, and long-term solutions.
+                </AlertDescription>
+              </Alert>
+            )}
+
+            {isGeneratingAI && !aiSuggestion && (
+              <div className="flex items-center justify-center py-8">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              </div>
+            )}
+
+            {aiSuggestion && (
+              <div className="prose prose-sm max-w-none dark:prose-invert">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {aiSuggestion}
+                </ReactMarkdown>
+              </div>
+            )}
+
+            {showAISuggestion && !isGeneratingAI && (
+              <div className="mt-4 flex justify-end">
+                <Button
+                  onClick={handleGenerateAISolution}
+                  variant="outline"
+                  size="sm"
+                >
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Regenerate Solution
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
 
