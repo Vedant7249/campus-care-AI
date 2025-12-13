@@ -29,7 +29,7 @@ See `ADMIN_SETUP.md` for detailed instructions.
 6. User Metadata:
    ```json
    {
-     "username": "admin",
+     "username": "Vedant11",
      "full_name": "Vedant Vishwakarma",
      "role": "admin"
    }

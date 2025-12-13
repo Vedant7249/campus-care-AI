@@ -167,6 +167,7 @@ npm run lint
 **Default Admin Account**:
 - Email: `vishwakarmavedant79@gmail.com`
 - Password: `Vedant@123`
+- Username: `Vedant11`
 - Role: Administrator
 
 ⚠️ **Security**: Change the password after first login. See `ADMIN_SETUP.md` for details.
