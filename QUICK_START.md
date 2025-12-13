@@ -17,10 +17,30 @@ VITE_SUPABASE_ANON_KEY=your-anon-key
 2. Copy & run `supabase/migrations/001_initial_schema.sql`
 3. Copy & run `supabase/migrations/002_storage_setup.sql`
 
-### Step 4: Test AI Integration (1 min)
-1. Navigate to any issue detail page
-2. Click "Generate Solution"
-3. Watch AI response stream in real-time
+### Step 4: Create Admin User (1 min)
+See `ADMIN_SETUP.md` for detailed instructions.
+
+**Quick Setup**:
+1. Go to Supabase Dashboard → Authentication → Users
+2. Click "Add User"
+3. Email: `vishwakarmavedant79@gmail.com`
+4. Password: `Vedant@123`
+5. Auto Confirm: ✅
+6. User Metadata:
+   ```json
+   {
+     "username": "admin",
+     "full_name": "Vedant Vishwakarma",
+     "role": "admin"
+   }
+   ```
+7. After creation, update profile role to `admin` in Table Editor
+
+### Step 5: Test AI Integration (1 min)
+1. Login with admin credentials
+2. Navigate to any issue detail page
+3. Click "Generate Solution"
+4. Watch AI response stream in real-time
 
 ## 📊 Database Schema at a Glance
 
