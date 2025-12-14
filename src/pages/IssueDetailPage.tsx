@@ -243,8 +243,12 @@ export default function IssueDetailPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-primary" />
-                <CardTitle>AI Solution Suggestion</CardTitle>
+                <img 
+                  src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-883rxcn0rxts.png" 
+                  alt="Gemini AI" 
+                  className="w-5 h-5"
+                />
+                <CardTitle>GIMINI AI </CardTitle>
               </div>
               {!showAISuggestion && (
                 <Button

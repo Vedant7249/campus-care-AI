@@ -3,20 +3,23 @@
 ## 1. Application Overview
 
 ### 1.1 Application Name\nCampusCare AI\n
-### 1.2 Application Description
+### 1.2 Application Logo
+Use the provided logo image:086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png as the official application logo across all platforms (mobile and web).
+
+### 1.3 Application Description
 A comprehensive mobile and web platform for reporting and resolving campus issues using AI-powered prioritization and geolocation technology. The platform enables students and staff to report campus problems and allows administrative staff to efficiently manage and resolve these issues. Integrated with Gemini AI to provide intelligent issue resolution suggestions.
 
-### 1.3 Platform Type
+### 1.4 Platform Type
 - Mobile Application (iOS and Android)
 - Web Application
 
 ## 2. Core Features
-\n### 2.1 User Management
+
+### 2.1 User Management
 - User registration and authentication system
-- Role-based access control (students, staff, administrators)\n
-### 2.2 Issue Reporting
-- Issue submission with categorization:
-  + Equipment issues
+- Role-based access control (students, staff, administrators)
+\n### 2.2 Issue Reporting
+- Issue submission with categorization:\n  + Equipment issues
   + Safety concerns
   + Infrastructure problems
   + Cleanliness issues\n- Geolocation integration for precise issue location
@@ -26,7 +29,8 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Automatic issue prioritization based on:
   + Severity level
   + Location data
-  + Department availability\n- Intelligent department routing
+  + Department availability
+- Intelligent department routing
 - Issue classification and tagging
 - Gemini AI integration for generating issue resolution suggestions
 
@@ -42,87 +46,81 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Issue assignment to departments/staff
 - Status update capabilities
 - Analytics and reporting tools
-
-### 2.6 Google Maps Integration
-- Interactive campus map
-- Issue location visualization
+\n### 2.6 Google Maps Integration
+- Interactive campus map\n- Issue location visualization
 - Navigation to issue locations
 - Reference link: https://share.google/jBWsGHW0PYUAb7WFo\n
 ## 3. Technical Requirements
 
 ### 3.1 Frontend Technology
 - Mobile: React Native (iOS and Android)
-- Web: React
-
-### 3.2 Backend Technology
+- Web: React\n\n### 3.2 Backend Technology
 - Node.js with Express framework
 - Firebase for real-time database management
 - Firebase Authentication
-
-### 3.3 AI Integration
-- AI algorithms for issue prioritization\n- Machine learning models for classification\n- Gemini AI API integration for issue resolution suggestions
+\n### 3.3 AI Integration
+- AI algorithms for issue prioritization
+- Machine learning models for classification
+- Gemini AI API integration for issue resolution suggestions
 
 ### 3.4 Third-party Services
 - Google Maps API for geolocation and mapping
 - Gemini AI API for intelligent problem-solving recommendations
-
-### 3.5 Security Measures
+\n### 3.5 Security Measures
 - Robust user data protection
 - Secure authentication protocols
-- Data encryption
-- Privacy compliance
+- Data encryption\n- Privacy compliance
 
-### 3.6 Performance Requirements
-- Scalable architecture for large user base
+### 3.6 Performance Requirements\n- Scalable architecture for large user base
 - Optimized real-time data synchronization
-- Fast response times\n
-### 3.7 Testing Requirements
+- Fast response times\n\n### 3.7 Testing Requirements
 - Unit testing for all components
-- Integration testing
-- End-to-end testing
+- Integration testing\n- End-to-end testing
 - Performance testing
-
-### 3.8 Code Quality Standards
+\n### 3.8 Code Quality Standards
 - Clean code principles
 - SOLID principles adherence
 - Code documentation
 - Version control via GitHub
-\n## 4. Database Schema Design
+
+## 4. Database Schema Design
 
 ### 4.1 Database Technology Selection
 **Chosen Database:** PostgreSQL
-\n**Justification:** PostgreSQL is selected for its robust relational data structure support, ACID compliance, excellent performance with complex queries, strong geospatial capabilities (PostGIS extension for location data), and proven scalability for campus-scale applications.
+
+**Justification:** PostgreSQL is selected for its robust relational data structure support, ACID compliance, excellent performance with complex queries, strong geospatial capabilities (PostGIS extension for location data), and proven scalability for campus-scale applications.
 
 ### 4.2 Core Data Entities & Schema Design
 
 #### 4.2.1 Users Table
 **Table Name:** users
-
-**Fields:**
+\n**Fields:**
 - user_id: UUID PRIMARY KEY
 - email: VARCHAR(255) UNIQUE NOT NULL
 - password_hash: VARCHAR(255) NOT NULL
 - full_name: VARCHAR(100) NOT NULL
 - role: ENUM('student', 'staff', 'administrator') NOT NULL
 - phone_number: VARCHAR(20)\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n- is_active: BOOLEAN DEFAULT TRUE\n\n**Indexes:** email, role\n
+- updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+- is_active: BOOLEAN DEFAULT TRUE
+\n**Indexes:** email, role\n
 #### 4.2.2 Issues Table
 **Table Name:** issues
 
 **Fields:**
 - issue_id: UUID PRIMARY KEY
-- reporter_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)
-- category: ENUM('equipment', 'safety', 'infrastructure', 'cleanliness') NOT NULL
+- reporter_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- category: ENUM('equipment', 'safety', 'infrastructure', 'cleanliness') NOT NULL
 - title: VARCHAR(200) NOT NULL
 - description: TEXT NOT NULL
 - priority: ENUM('low', 'medium', 'high', 'critical')
 - status: ENUM('pending', 'in_progress', 'resolved', 'closed') DEFAULT 'pending'
 - location_latitude: DECIMAL(10, 8) NOT NULL
 - location_longitude: DECIMAL(11, 8) NOT NULL
-- location_description: VARCHAR(255)\n- assigned_department: VARCHAR(100)
-- assigned_to: UUID FOREIGN KEY REFERENCES users(user_id)
+- location_description: VARCHAR(255)\n- assigned_department: VARCHAR(100)\n- assigned_to: UUID FOREIGN KEY REFERENCES users(user_id)
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n- resolved_at: TIMESTAMP\n\n**Indexes:** reporter_id, status, category, priority, created_at
+- updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+- resolved_at: TIMESTAMP
+\n**Indexes:** reporter_id, status, category, priority, created_at
 **Spatial Index:** location_latitude, location_longitude
 
 #### 4.2.3 Issue Media Table
@@ -141,8 +139,8 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 **Fields:**
 - update_id: UUID PRIMARY KEY
 - issue_id: UUID NOT NULL FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
-- updated_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)
-- update_type: ENUM('status_change', 'comment', 'assignment', 'resolution') NOT NULL\n- previous_status: VARCHAR(50)
+- updated_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- update_type: ENUM('status_change', 'comment', 'assignment', 'resolution') NOT NULL
+- previous_status: VARCHAR(50)
 - new_status: VARCHAR(50)
 - comment: TEXT
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -155,7 +153,8 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 **Fields:**
 - solution_id: UUID PRIMARY KEY
 - issue_id: UUID NOT NULL FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
-- gemini_response: TEXT NOT NULL\n- solution_steps: JSONB\n- confidence_score: DECIMAL(3, 2)
+- gemini_response: TEXT NOT NULL
+- solution_steps: JSONB\n- confidence_score: DECIMAL(3, 2)
 - generated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - is_helpful: BOOLEAN\n- feedback_comment: TEXT
 \n**Indexes:** issue_id, generated_at
@@ -169,15 +168,11 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - is_active: BOOLEAN DEFAULT TRUE\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 \n**Indexes:** department_name
 
-#### 4.2.7 Notifications Table
-**Table Name:** notifications
+#### 4.2.7 Notifications Table\n**Table Name:** notifications
 
-**Fields:**\n- notification_id: UUID PRIMARY KEY
-- user_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id) ON DELETE CASCADE
-- issue_id: UUID FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
-- notification_type: ENUM('status_update', 'assignment', 'resolution', 'comment') NOT NULL
-- message: TEXT NOT NULL
-- is_read: BOOLEAN DEFAULT FALSE\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+**Fields:**
+- notification_id: UUID PRIMARY KEY\n- user_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id) ON DELETE CASCADE\n- issue_id: UUID FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
+- notification_type: ENUM('status_update', 'assignment', 'resolution', 'comment') NOT NULL\n- message: TEXT NOT NULL\n- is_read: BOOLEAN DEFAULT FALSE\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 
 **Indexes:** user_id, is_read, created_at
 
@@ -190,7 +185,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Issues (1) → Notifications (Many): One issue can trigger multiple notifications
 
 ### 4.4 Data Operations & Security
-\n#### 4.4.1 CRUD Operations
+\n#### 4.4.1CRUD Operations
 \n**Users:**
 - Create: Register new user with hashed password
 - Read: Retrieve user profile, authentication\n- Update: Modify user information, role changes
@@ -226,7 +221,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 #### Step 1: Database Creation
 ```sql
 CREATE DATABASE campuscare_db;
-CREATE EXTENSION IF NOT EXISTS 'uuid-ossp';
+CREATE EXTENSION IF NOT EXISTS'uuid-ossp';
 CREATE EXTENSION IF NOT EXISTS 'postgis';
 ```
 
@@ -247,7 +242,8 @@ CREATE EXTENSION IF NOT EXISTS 'postgis';
 
 #### Step 4: Database Connection Configuration
 **Connection String Format:**
-```\npostgresql://username:password@host:port/campuscare_db?sslmode=require
+```
+postgresql://username:password@host:port/campuscare_db?sslmode=require
 ```
 
 **Environment Variables:**
@@ -281,22 +277,26 @@ CREATE EXTENSION IF NOT EXISTS 'postgis';
 - README with setup instructions
 - Code comments and documentation
 - Database migration scripts
-\n## 6. Design Style
-
-### 6.1 Color Scheme
+\n## 6. Design Style\n
+### 6.1 Brand Identity
+- Application logo: Use086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
+- Logo placement: Top-left corner of navigation bar (mobile and web), splash screen, login/registration pages
+- Logo sizing: Maintain aspect ratio, recommended height40-48px for navigation, full-screen for splash\n
+### 6.2 Color Scheme
 - Primary color: Professional blue (#2196F3) representing trust and technology
 - Secondary color: Fresh green (#4CAF50) for success states and positive actions
 - Accent color: Alert orange (#FF9800) for warnings and priority issues
 - Neutral colors: Clean whites and light grays for backgrounds
 
-### 6.2 Visual Elements
+### 6.3 Visual Elements
 - Modern card-based layout for issue display
 - Clear iconography for issue categories
 - Status badges with color coding (pending, in-progress, resolved)
 - Smooth transitions and micro-interactions
 - AI solution display with highlighted step-by-step guidance
-\n### 6.3 Layout Design
-- Mobile: Bottom navigation with key sections (Report, Track, Profile)\n- Web: Sidebar navigation for administrative dashboard
+\n### 6.4 Layout Design
+- Mobile: Bottom navigation with key sections (Report, Track, Profile)
+- Web: Sidebar navigation for administrative dashboard
 - Responsive grid layout adapting to different screen sizes
 - Clear visual hierarchy with prominent call-to-action buttons
 - Dedicated AI solution panel in track issue interface
