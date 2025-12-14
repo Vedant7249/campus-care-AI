@@ -46,11 +46,11 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-8">
             <div className="flex justify-center mb-6">
-              <img 
-                src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-8846ktkgrh8g.png" 
-                alt="CampusCare AI Logo" 
+              <img
+                src="https://miaoda-edit-image.s3cdn.medo.dev/87kybxnduewx/IMG-884ayo1h6134.png"
+                alt="CampusCare AI Logo"
                 className="w-24 h-24 xl:w-32 xl:h-32 object-contain"
-              />
+                data-editor-config="%7B%22defaultSrc%22%3A%22https%3A%2F%2Fmiaoda-conversation-file.s3cdn.medo.dev%2Fuser-87ky41ius5c0%2Fconv-87kybxndueww%2F20251214%2Ffile-8846ktkgrh8g.png%22%2C%22x%22%3A204.79466972351074%2C%22y%22%3A89.91002540588379%2C%22width%22%3A231.43527946472167%2C%22height%22%3A155.21966972351072%2C%22rotate%22%3A0%7D" />
             </div>
             <h1 className="text-4xl xl:text-6xl font-bold text-foreground">
               Welcome to <span className="text-primary">CampusCare AI</span>
@@ -83,7 +83,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
@@ -98,7 +97,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {features.map((feature, index) => (
               <Card key={index} className="border-border hover:shadow-lg transition-shadow">
-                <CardHeader>
+                <CardHeader data-href="">
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                     <feature.icon className="w-6 h-6 text-primary" />
                   </div>
@@ -112,7 +111,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
@@ -157,7 +155,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-primary text-primary-foreground">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <h2 className="text-3xl xl:text-4xl font-bold">Ready to Make a Difference?</h2>

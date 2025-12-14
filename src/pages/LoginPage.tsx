@@ -46,11 +46,11 @@ export default function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-4">
           <div className="flex justify-center">
-            <img 
-              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-8846ktkgrh8g.png" 
-              alt="CampusCare AI Logo" 
-              className="w-20 h-20 object-contain"
-            />
+            <img
+              src="https://miaoda-edit-image.s3cdn.medo.dev/87kybxnduewx/IMG-884cx9da8vls.png"
+              alt="CampusCare AI Logo"
+              className="w-20 h-20 object-contain border-[0px] border-dashed border-[rgb(226,232,240)]"
+              data-editor-config="%7B%22defaultSrc%22%3A%22https%3A%2F%2Fmiaoda-conversation-file.s3cdn.medo.dev%2Fuser-87ky41ius5c0%2Fconv-87kybxndueww%2F20251214%2Ffile-8846ktkgrh8g.png%22%2C%22x%22%3A199.79987297058105%2C%22y%22%3A89.91002540588379%2C%22width%22%3A273.0602794647217%2C%22height%22%3A183.52461891174315%2C%22rotate%22%3A0%7D" />
           </div>
           <div className="text-center">
             <CardTitle className="text-2xl">Welcome Back</CardTitle>
@@ -93,7 +93,6 @@ export default function LoginPage() {
               </Button>
             </form>
           </Form>
-
           <div className="mt-6 text-center text-sm">
             <p className="text-muted-foreground">
               Don't have an account?{' '}
@@ -103,11 +102,6 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className="mt-4 p-4 bg-muted rounded-lg">
-            <p className="text-xs text-muted-foreground text-center">
-              <strong>Demo Account:</strong> Username: admin | Password: admin123
-            </p>
-          </div>
         </CardContent>
       </Card>
     </div>

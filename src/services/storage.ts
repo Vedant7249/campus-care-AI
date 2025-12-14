@@ -33,6 +33,34 @@ export const storageService = {
     }
   },
 
+  deleteUser: (userId: string): void => {
+    // Delete user account
+    const users = storageService.getUsers();
+    const filtered = users.filter(u => u.id !== userId);
+    storageService.setUsers(filtered);
+
+    // Delete user's issues
+    const issues = storageService.getIssues();
+    const filteredIssues = issues.filter(i => i.reportedBy !== userId);
+    storageService.setIssues(filteredIssues);
+
+    // Delete user's comments
+    const comments = storageService.getComments();
+    const filteredComments = comments.filter(c => c.userId !== userId);
+    storageService.setComments(filteredComments);
+
+    // Delete user's notifications
+    const notifications = storageService.getNotifications();
+    const filteredNotifications = notifications.filter(n => n.userId !== userId);
+    storageService.setNotifications(filteredNotifications);
+
+    // Clear current user if it's the deleted user
+    const currentUser = storageService.getCurrentUser();
+    if (currentUser?.id === userId) {
+      storageService.setCurrentUser(null);
+    }
+  },
+
   getUserById: (userId: string): User | null => {
     const users = storageService.getUsers();
     return users.find(u => u.id === userId) || null;

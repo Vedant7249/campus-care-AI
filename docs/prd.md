@@ -2,7 +2,8 @@
 
 ## 1. Application Overview
 
-### 1.1 Application Name\nCampusCare AI\n
+### 1.1 Application Name
+CampusCare AI\n
 ### 1.2 Application Logo
 Use the provided logo image:086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png as the official application logo across all platforms (mobile and web).
 
@@ -18,17 +19,24 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 ### 2.1 User Management
 - User registration and authentication system
 - Role-based access control (students, staff, administrators)
-\n### 2.2 Issue Reporting
-- Issue submission with categorization:\n  + Equipment issues
-  + Safety concerns
-  + Infrastructure problems
-  + Cleanliness issues\n- Geolocation integration for precise issue location
-- Photo/media attachment support
+- **Student Profile Deletion:**
+  + Administrators can delete student profiles from the system
+  + Deletion process includes:\n    * Soft delete option: Deactivate account (set is_active to FALSE) while preserving historical data
+    * Hard delete option: Permanently remove user record and associated data
+    * Confirmation dialog to prevent accidental deletion
+    * Cascade handling: When deleting a student profile, system will handle related records (reported issues, notifications) according to defined rules
+  + Access control: Only administrators have permission to delete student profiles
+  + Audit trail: Log all deletion actions with timestamp and administrator ID
 
-### 2.3 AI-Powered Processing
+### 2.2 Issue Reporting
+- Issue submission with categorization:\n  + Equipment issues\n  + Safety concerns
+  + Infrastructure problems
+  + Cleanliness issues
+- Geolocation integration for precise issue location
+- Photo/media attachment support
+\n### 2.3 AI-Powered Processing
 - Automatic issue prioritization based on:
-  + Severity level
-  + Location data
+  + Severity level\n  + Location data
   + Department availability
 - Intelligent department routing
 - Issue classification and tagging
@@ -46,7 +54,9 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Issue assignment to departments/staff
 - Status update capabilities
 - Analytics and reporting tools
-\n### 2.6 Google Maps Integration
+- User management interface with student profile deletion functionality
+
+### 2.6 Google Maps Integration
 - Interactive campus map\n- Issue location visualization
 - Navigation to issue locations
 - Reference link: https://share.google/jBWsGHW0PYUAb7WFo\n
@@ -57,8 +67,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Web: React\n\n### 3.2 Backend Technology
 - Node.js with Express framework
 - Firebase for real-time database management
-- Firebase Authentication
-\n### 3.3 AI Integration
+- Firebase Authentication\n\n### 3.3 AI Integration
 - AI algorithms for issue prioritization
 - Machine learning models for classification
 - Gemini AI API integration for issue resolution suggestions
@@ -70,14 +79,17 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Robust user data protection
 - Secure authentication protocols
 - Data encryption\n- Privacy compliance
+- Role-based access control for sensitive operations (including profile deletion)
 
-### 3.6 Performance Requirements\n- Scalable architecture for large user base
+### 3.6 Performance Requirements
+- Scalable architecture for large user base
 - Optimized real-time data synchronization
-- Fast response times\n\n### 3.7 Testing Requirements
-- Unit testing for all components
+- Fast response times\n\n### 3.7 Testing Requirements\n- Unit testing for all components
 - Integration testing\n- End-to-end testing
 - Performance testing
-\n### 3.8 Code Quality Standards
+- Security testing for deletion operations
+
+### 3.8 Code Quality Standards
 - Clean code principles
 - SOLID principles adherence
 - Code documentation
@@ -94,21 +106,23 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 
 #### 4.2.1 Users Table
 **Table Name:** users
-\n**Fields:**
+
+**Fields:**
 - user_id: UUID PRIMARY KEY
 - email: VARCHAR(255) UNIQUE NOT NULL
 - password_hash: VARCHAR(255) NOT NULL
 - full_name: VARCHAR(100) NOT NULL
 - role: ENUM('student', 'staff', 'administrator') NOT NULL
 - phone_number: VARCHAR(20)\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- is_active: BOOLEAN DEFAULT TRUE
-\n**Indexes:** email, role\n
+- updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n- is_active: BOOLEAN DEFAULT TRUE
+- deleted_at: TIMESTAMP (for soft delete tracking)
+- deleted_by: UUID FOREIGN KEY REFERENCES users(user_id) (administrator who performed deletion)
+
+**Indexes:** email, role\n
 #### 4.2.2 Issues Table
 **Table Name:** issues
 
-**Fields:**
-- issue_id: UUID PRIMARY KEY
+**Fields:**\n- issue_id: UUID PRIMARY KEY
 - reporter_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- category: ENUM('equipment', 'safety', 'infrastructure', 'cleanliness') NOT NULL
 - title: VARCHAR(200) NOT NULL
 - description: TEXT NOT NULL
@@ -119,8 +133,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - location_description: VARCHAR(255)\n- assigned_department: VARCHAR(100)\n- assigned_to: UUID FOREIGN KEY REFERENCES users(user_id)
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- resolved_at: TIMESTAMP
-\n**Indexes:** reporter_id, status, category, priority, created_at
+- resolved_at: TIMESTAMP\n\n**Indexes:** reporter_id, status, category, priority, created_at
 **Spatial Index:** location_latitude, location_longitude
 
 #### 4.2.3 Issue Media Table
@@ -139,8 +152,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 **Fields:**
 - update_id: UUID PRIMARY KEY
 - issue_id: UUID NOT NULL FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
-- updated_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- update_type: ENUM('status_change', 'comment', 'assignment', 'resolution') NOT NULL
-- previous_status: VARCHAR(50)
+- updated_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- update_type: ENUM('status_change', 'comment', 'assignment', 'resolution') NOT NULL\n- previous_status: VARCHAR(50)
 - new_status: VARCHAR(50)
 - comment: TEXT
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -176,23 +188,42 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 
 **Indexes:** user_id, is_read, created_at
 
+#### 4.2.8 User Deletion Audit Table
+**Table Name:** user_deletion_audit
+
+**Fields:**
+- audit_id: UUID PRIMARY KEY
+- deleted_user_id: UUID NOT NULL\n- deleted_user_email: VARCHAR(255) NOT NULL
+- deleted_user_role: VARCHAR(50) NOT NULL
+- deletion_type: ENUM('soft', 'hard') NOT NULL
+- deleted_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- deletion_reason: TEXT
+- deleted_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+\n**Indexes:** deleted_user_id, deleted_by, deleted_at
+
 ### 4.3 Entity Relationships
 - Users (1) → Issues (Many): One user can report multiple issues
 - Users (1) → Issues (Many): One user can be assigned multiple issues
 - Issues (1) → Issue Media (Many): One issue can have multiple media attachments
 - Issues (1) → Issue Updates (Many): One issue can have multiple status updates
-- Issues (1) → AI Solutions (Many): One issue can have multiple AI-generated solutions\n- Users (1) → Notifications (Many): One user can receive multiple notifications
+- Issues (1) → AI Solutions (Many): One issue can have multiple AI-generated solutions
+- Users (1) → Notifications (Many): One user can receive multiple notifications
 - Issues (1) → Notifications (Many): One issue can trigger multiple notifications
+- Users (1) → User Deletion Audit (Many): One administrator can perform multiple deletion operations
 
 ### 4.4 Data Operations & Security
 \n#### 4.4.1CRUD Operations
 \n**Users:**
 - Create: Register new user with hashed password
 - Read: Retrieve user profile, authentication\n- Update: Modify user information, role changes
-- Delete: Soft delete (set is_active to FALSE)
+- Delete: \n  + **Soft Delete (Recommended):** Set is_active to FALSE, record deleted_at timestamp and deleted_by administrator ID, preserve all historical data and relationships
+  + **Hard Delete (Permanent):** \n    * Create audit record in user_deletion_audit table before deletion
+    * Handle cascade operations:\n      - Notifications: DELETE CASCADE (automatically removed)\n      - Issues reported by user: Keep issues but anonymize reporter (set reporter_id to system account)
+      - Issues assigned to user: Reassign to department or unassign
+    * Permanently remove user record from users table
+  + Both operations require administrator authentication and confirmation
 
-**Issues:**\n- Create: Submit new issue with location and media
-- Read: View issue details, filter by status/category/priority
+**Issues:**
+- Create: Submit new issue with location and media\n- Read: View issue details, filter by status/category/priority
 - Update: Change status, assign to staff, update priority
 - Delete: Soft delete for resolved issues
 
@@ -203,18 +234,20 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Delete: Archive outdated solutions
 
 #### 4.4.2 Data Validation Rules
-- Email format validation (RFC 5322 standard)
+- Email format validation (RFC 5322standard)
 - Password minimum length: 8 characters
 - Phone number format validation
 - Location coordinates within valid range (latitude: -90 to 90, longitude: -180 to 180)\n- Non-null constraints on all required fields
 - Enum value validation for category, priority, status, role
+- Deletion operation validation: Only administrators can delete student profiles
 
 #### 4.4.3 Security Measures
 - Password hashing using bcrypt (cost factor: 12)
 - Encryption of sensitive personal information (phone numbers) using AES-256
 - Row-level security policies for role-based access
-- SQL injection prevention through parameterized queries
-- Regular security audits and vulnerability scanning
+- SQL injection prevention through parameterized queries\n- Regular security audits and vulnerability scanning
+- Deletion operation logging and audit trail
+- Two-factor confirmation for hard delete operations
 
 ### 4.5 Implementation Steps
 
@@ -233,8 +266,8 @@ CREATE EXTENSION IF NOT EXISTS 'postgis';
 5. Create issue_updates table
 6. Create ai_solutions table
 7. Create notifications table
-
-#### Step 3: Set Up Indexes and Constraints
+8. Create user_deletion_audit table
+\n#### Step 3: Set Up Indexes and Constraints
 - Create all primary key constraints
 - Create foreign key relationships
 - Add unique constraints\n- Create performance indexes
@@ -245,8 +278,7 @@ CREATE EXTENSION IF NOT EXISTS 'postgis';
 ```
 postgresql://username:password@host:port/campuscare_db?sslmode=require
 ```
-
-**Environment Variables:**
+\n**Environment Variables:**
 - DB_HOST: Database server address
 - DB_PORT: 5432 (default PostgreSQL port)
 - DB_NAME: campuscare_db
@@ -261,8 +293,7 @@ postgresql://username:password@host:port/campuscare_db?sslmode=require
 ## 5. Deliverables
 
 ### 5.1 Applications
-- Fully functional iOS mobile application
-- Fully functional Android mobile application
+- Fully functional iOS mobile application\n- Fully functional Android mobile application
 - Fully functional web application
 \n### 5.2 Documentation
 - User manual
@@ -271,18 +302,19 @@ postgresql://username:password@host:port/campuscare_db?sslmode=require
 - Deployment guide
 - Database schema documentation
 - Migration guide
+- Administrator guide (including student profile deletion procedures)
 
 ### 5.3 Source Code
 - Complete source code repository on GitHub
 - README with setup instructions
 - Code comments and documentation
 - Database migration scripts
-\n## 6. Design Style\n
+\n## 6. Design Style
+
 ### 6.1 Brand Identity
-- Application logo: Use086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
+- Application logo: Use 086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
 - Logo placement: Top-left corner of navigation bar (mobile and web), splash screen, login/registration pages
-- Logo sizing: Maintain aspect ratio, recommended height40-48px for navigation, full-screen for splash\n
-### 6.2 Color Scheme
+- Logo sizing: Maintain aspect ratio, recommended height40-48px for navigation, full-screen for splash\n\n### 6.2 Color Scheme
 - Primary color: Professional blue (#2196F3) representing trust and technology
 - Secondary color: Fresh green (#4CAF50) for success states and positive actions
 - Accent color: Alert orange (#FF9800) for warnings and priority issues
@@ -291,15 +323,16 @@ postgresql://username:password@host:port/campuscare_db?sslmode=require
 ### 6.3 Visual Elements
 - Modern card-based layout for issue display
 - Clear iconography for issue categories
-- Status badges with color coding (pending, in-progress, resolved)
-- Smooth transitions and micro-interactions
+- Status badges with color coding (pending, in-progress, resolved)\n- Smooth transitions and micro-interactions
 - AI solution display with highlighted step-by-step guidance
-\n### 6.4 Layout Design
-- Mobile: Bottom navigation with key sections (Report, Track, Profile)
-- Web: Sidebar navigation for administrative dashboard
+- Confirmation dialogs for critical operations (profile deletion) with clear warning indicators
+
+### 6.4 Layout Design
+- Mobile: Bottom navigation with key sections (Report, Track, Profile)\n- Web: Sidebar navigation for administrative dashboard
 - Responsive grid layout adapting to different screen sizes
 - Clear visual hierarchy with prominent call-to-action buttons
 - Dedicated AI solution panel in track issue interface
+- Administrative user management interface with search, filter, and deletion controls
 
 ## 7. External Resources
 - Google Maps Integration: https://share.google/jBWsGHW0PYUAb7WFo

@@ -32,11 +32,11 @@ export default function Header() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <img 
-                src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-8846ktkgrh8g.png" 
-                alt="CampusCare AI Logo" 
+              <img
+                src="https://miaoda-edit-image.s3cdn.medo.dev/87kybxnduewx/IMG-884bk5hlbd34.png"
+                alt="CampusCare AI Logo"
                 className="w-10 h-10 object-contain"
-              />
+                data-editor-config="%7B%22defaultSrc%22%3A%22https%3A%2F%2Fmiaoda-conversation-file.s3cdn.medo.dev%2Fuser-87ky41ius5c0%2Fconv-87kybxndueww%2F20251214%2Ffile-8846ktkgrh8g.png%22%2C%22x%22%3A205.2111039161682%2C%22y%22%3A95.09251270294189%2C%22width%22%3A228.10498094558716%2C%22height%22%3A171.49492378234862%2C%22rotate%22%3A0%7D" />
               <span className="text-xl font-bold text-foreground">CampusCare AI</span>
             </Link>
           </div>
