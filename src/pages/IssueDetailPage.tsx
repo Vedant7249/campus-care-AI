@@ -243,12 +243,12 @@ export default function IssueDetailPage() {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <img 
-                  src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-883rxcn0rxts.png" 
-                  alt="Gemini AI" 
+                <img
+                  src="https://miaoda-edit-image.s3cdn.medo.dev/87kybxnduewx/IMG-883vczwqv75s.png"
+                  alt="Gemini AI"
                   className="w-5 h-5"
-                />
-                <CardTitle>GIMINI AI </CardTitle>
+                  data-editor-config="%7B%22defaultSrc%22%3A%22https%3A%2F%2Fmiaoda-edit-image.s3cdn.medo.dev%2F87kybxnduewx%2FIMG-883vczwqv75s.png%22%7D" />
+                <CardTitle className="font-['MF-7e69d3dbe68d2480d87bb821212f5c61'] text-[18px]">GIMINI AI </CardTitle>
               </div>
               {!showAISuggestion && (
                 <Button

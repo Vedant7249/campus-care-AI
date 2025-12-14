@@ -45,6 +45,13 @@ export default function HomePage() {
       <section className="relative py-20 xl:py-32 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-8">
+            <div className="flex justify-center mb-6">
+              <img 
+                src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-8846ktkgrh8g.png" 
+                alt="CampusCare AI Logo" 
+                className="w-24 h-24 xl:w-32 xl:h-32 object-contain"
+              />
+            </div>
             <h1 className="text-4xl xl:text-6xl font-bold text-foreground">
               Welcome to <span className="text-primary">CampusCare AI</span>
             </h1>

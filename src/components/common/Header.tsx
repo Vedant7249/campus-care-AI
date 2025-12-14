@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Bell, User, LogOut, Shield } from 'lucide-react';
+import { Menu, X, Bell, User, LogOut } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import {
@@ -32,12 +32,12 @@ export default function Header() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <Shield className="w-6 h-6 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold text-foreground">
-                CampusCare AI
-              </span>
+              <img 
+                src="https://miaoda-conversation-file.s3cdn.medo.dev/user-87ky41ius5c0/conv-87kybxndueww/20251214/file-8846ktkgrh8g.png" 
+                alt="CampusCare AI Logo" 
+                className="w-10 h-10 object-contain"
+              />
+              <span className="text-xl font-bold text-foreground">CampusCare AI</span>
             </Link>
           </div>
 
