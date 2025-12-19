@@ -3,6 +3,7 @@ import { AlertCircle, MapPin, Zap, Shield, TrendingUp, Users } from 'lucide-reac
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
+import EmergencyContact from '@/components/common/EmergencyContact';
 
 export default function HomePage() {
   const { isAuthenticated } = useAuth();
@@ -87,6 +88,14 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Emergency Contact Section */}
+      <section className="py-8 px-4 sm:px-6 lg:px-8 bg-card/30 backdrop-blur-sm border-y border-border">
+        <div className="max-w-7xl mx-auto">
+          <EmergencyContact variant="banner" />
+        </div>
+      </section>
+
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-card/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
@@ -99,6 +108,11 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {/* Emergency Contact Card - Featured */}
+            <div className="md:col-span-2 xl:col-span-1">
+              <EmergencyContact variant="card" className="h-full" />
+            </div>
+
             {features.map((feature, index) => (
               <Card key={index} className="border-border hover-lift bg-card/80 backdrop-blur-sm transition-smooth group">
                 <CardHeader>

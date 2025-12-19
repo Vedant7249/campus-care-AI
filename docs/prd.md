@@ -15,8 +15,26 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Web Application
 
 ## 2. Core Features
+\n### 2.1 Home Page
+- **Welcome Section:**
+  + Display application logo: 086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
+  + Brief introduction to CampusCare AI platform
+  + Key features overview with icons
+- **Emergency Contact Section:**
+  + Prominent display of helpline number: 7249522847
+  + Click-to-call button for direct phone contact
+  + WhatsApp contact button with redirect to: https://wa.me/917249522847
+  + Visual indicators: Phone icon and WhatsApp icon
+  + Emergency contact availability information
+- **Quick Access Navigation:**
+  + Report Issue button\n  + Track Issues button
+  + View Campus Map button
+- **Platform Statistics (Optional):**
+  + Total issues resolved
+  + Average resolution time
+  + Active users count
 
-### 2.1 User Management
+### 2.2 User Management
 - User registration and authentication system
 - Role-based access control (students, staff, administrators)
 - **Student Profile Deletion:**
@@ -29,14 +47,14 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
   + Access control: Only administrators have permission to delete student profiles
   + Audit trail: Log all deletion actions with timestamp and administrator ID
 
-### 2.2 Issue Reporting
+### 2.3 Issue Reporting
 - Issue submission with categorization:\n  + Equipment issues\n  + Safety concerns
   + Infrastructure problems
   + Cleanliness issues
   + **Physical infrastructure emergencies (water leak, electricity issues, etc.)**
 - Geolocation integration for precise issue location
 - Photo/media attachment support
-\n### 2.3 AI-Powered Processing
+\n### 2.4 AI-Powered Processing
 - Automatic issue prioritization based on:
   + Severity level\n  + Location data
   + Department availability
@@ -47,7 +65,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
   + Automatic identification of physical infrastructure issues (water leak, electricity problems, plumbing issues, etc.)
   + Detection logic: When AI identifies issues that require physical intervention and cannot be resolved through software solutions
   + Trigger conditions: Keywords detection (water leak, electricity loose, power outage, electrical fault, plumbing emergency, etc.)
-\n### 2.4 Issue Tracking
+\n### 2.5 Issue Tracking
 - Real-time issue status updates
 - Push notifications for status changes
 - Issue history and timeline view
@@ -55,10 +73,11 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - AI-generated step-by-step resolution guidance
 - **Emergency helpline display for physical problems:**
   + When AI detects physical infrastructure issues, display emergency contact options
-  + Helpline number: 7249522847\n  + WhatsApp redirect button for instant messaging support
+  + Helpline number: 7249522847
+  + WhatsApp redirect button for instant messaging support
   + Clear messaging: 'This issue requires immediate physical assistance. Please contact our emergency helpline or connect via WhatsApp.'
 
-### 2.5 Administrative Dashboard
+### 2.6 Administrative Dashboard
 - Centralized issue management interface
 - Issue assignment to departments/staff
 - Status update capabilities
@@ -66,11 +85,11 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - User management interface with student profile deletion functionality
 - Emergency helpline call logs and WhatsApp interaction tracking
 
-### 2.6 Google Maps Integration
+### 2.7 Google Maps Integration
 - Interactive campus map\n- Issue location visualization
 - Navigation to issue locations
 - Reference link: https://share.google/jBWsGHW0PYUAb7WFo\n
-### 2.7 Emergency Contact Integration
+### 2.8 Emergency Contact Integration
 - **Helpline calling functionality:**
   + Direct call button to emergency helpline: 7249522847
   + Click-to-call feature on mobile devices
@@ -107,8 +126,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Secure authentication protocols
 - Data encryption\n- Privacy compliance\n- Role-based access control for sensitive operations (including profile deletion)
 
-### 3.6 Performance Requirements
-- Scalable architecture for large user base
+### 3.6 Performance Requirements\n- Scalable architecture for large user base
 - Optimized real-time data synchronization
 - Fast response times\n- Emergency contact features with minimal latency
 
@@ -190,7 +208,8 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - new_status: VARCHAR(50)
 - comment: TEXT
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-\n**Indexes:** issue_id, created_at
+
+**Indexes:** issue_id, created_at
 
 #### 4.2.5 AI Solutions Table
 **Table Name:** ai_solutions
@@ -270,9 +289,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
       - Issues assigned to user: Reassign to department or unassign\n    * Permanently remove user record from users table
   + Both operations require administrator authentication and confirmation
 
-**Issues:**
-- Create: Submit new issue with location and media
-- Read: View issue details, filter by status/category/priority
+**Issues:**\n- Create: Submit new issue with location and media\n- Read: View issue details, filter by status/category/priority
 - Update: Change status, assign to staff, update priority, **mark requires_physical_intervention flag**
 - Delete: Soft delete for resolved issues\n\n**AI Solutions:**
 - Create: Generate solution via Gemini AI when issue is tracked, **detect physical problems and set is_physical_problem flag**
@@ -298,7 +315,8 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 #### 4.4.3 Security Measures
 - Password hashing using bcrypt (cost factor: 12)
 - Encryption of sensitive personal information (phone numbers) using AES-256
-- Row-level security policies for role-based access\n- SQL injection prevention through parameterized queries\n- Regular security audits and vulnerability scanning
+- Row-level security policies for role-based access\n- SQL injection prevention through parameterized queries
+- Regular security audits and vulnerability scanning
 - Deletion operation logging and audit trail
 - Two-factor confirmation for hard delete operations
 - **Emergency contact logs encryption and access control**
@@ -408,7 +426,7 @@ Classify as:
 \n## 7. Design Style\n
 ### 7.1 Brand Identity
 - Application logo: Use086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
-- Logo placement: Top-left corner of navigation bar (mobile and web), splash screen, login/registration pages
+- Logo placement: Top-left corner of navigation bar (mobile and web), splash screen, login/registration pages, **home page header**
 - Logo sizing: Maintain aspect ratio, recommended height40-48px for navigation, full-screen for splash\n\n### 7.2 Color Scheme
 - Primary color: Professional blue (#2196F3) representing trust and technology
 - Secondary color: Fresh green (#4CAF50) for success states and positive actions
@@ -424,8 +442,16 @@ Classify as:
 - **Emergency alert banners with red background and white text**
 - **Prominent call-to-action buttons for helpline and WhatsApp (red background, white icons)**
 - **Phone and WhatsApp icons for emergency contact options**
-\n### 7.4 Layout Design
-- Mobile: Bottom navigation with key sections (Report, Track, Profile)\n- Web: Sidebar navigation for administrative dashboard
+- **Home page hero section with welcoming visuals and clear emergency contact display**
+
+### 7.4 Layout Design
+- **Home Page Layout:**
+  + Hero section with logo and welcome message
+  + Emergency contact card prominently displayed (red accent, phone and WhatsApp buttons)
+  + Quick access navigation cards (Report Issue, Track Issues, View Map)
+  + Optional statistics section at bottom
+- Mobile: Bottom navigation with key sections (Home, Report, Track, Profile)
+- Web: Sidebar navigation for administrative dashboard
 - Responsive grid layout adapting to different screen sizes
 - Clear visual hierarchy with prominent call-to-action buttons
 - Dedicated AI solution panel in track issue interface
