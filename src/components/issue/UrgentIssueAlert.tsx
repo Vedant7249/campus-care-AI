@@ -1,7 +1,8 @@
-import { AlertTriangle, Phone, MessageCircle } from 'lucide-react';
+import { AlertTriangle, Phone, MessageCircle, Copy } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { EMERGENCY_HELPLINE, getWhatsAppLink } from '@/lib/urgent-issue-detector';
+import { toast } from 'sonner';
+import { EMERGENCY_HELPLINE, WHATSAPP_NUMBER, getWhatsAppLink } from '@/lib/urgent-issue-detector';
 
 interface UrgentIssueAlertProps {
   issueType: string;
@@ -15,8 +16,49 @@ export default function UrgentIssueAlert({ issueType, message, description }: Ur
   };
 
   const handleWhatsApp = () => {
-    const whatsappLink = getWhatsAppLink(issueType, description);
-    window.open(whatsappLink, '_blank');
+    try {
+      const whatsappLink = getWhatsAppLink(issueType, description);
+      
+      // Try to open WhatsApp
+      const newWindow = window.open(whatsappLink, '_blank', 'noopener,noreferrer');
+      
+      // If popup was blocked or failed, provide fallback
+      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+        // Fallback: Copy number and show instructions
+        handleCopyNumber();
+      } else {
+        toast.success('Opening WhatsApp...');
+      }
+    } catch (error) {
+      console.error('WhatsApp open error:', error);
+      handleCopyNumber();
+    }
+  };
+
+  const handleCopyNumber = () => {
+    const fullMessage = `🚨 Urgent Issue Report\n\nIssue Type: ${issueType}\n\nDescription: ${description}\n\nPlease assist immediately.`;
+    
+    // Try to copy to clipboard
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(`WhatsApp: ${WHATSAPP_NUMBER}\n\n${fullMessage}`)
+        .then(() => {
+          toast.success(
+            `WhatsApp number copied! (${WHATSAPP_NUMBER})\nOpen WhatsApp manually and paste the message.`,
+            { duration: 8000 }
+          );
+        })
+        .catch(() => {
+          toast.info(
+            `WhatsApp Number: ${WHATSAPP_NUMBER}\nPlease save this number and contact via WhatsApp.`,
+            { duration: 8000 }
+          );
+        });
+    } else {
+      toast.info(
+        `WhatsApp Number: ${WHATSAPP_NUMBER}\nPlease save this number and contact via WhatsApp.`,
+        { duration: 8000 }
+      );
+    }
   };
 
   return (
@@ -52,7 +94,7 @@ export default function UrgentIssueAlert({ issueType, message, description }: Ur
             >
               <Phone className="w-5 h-5 mr-2" />
               Call Helpline
-              <span className="ml-2 font-mono">{EMERGENCY_HELPLINE}</span>
+              <span className="ml-2 font-mono text-sm">{EMERGENCY_HELPLINE}</span>
             </Button>
 
             <Button
@@ -65,6 +107,17 @@ export default function UrgentIssueAlert({ issueType, message, description }: Ur
               WhatsApp Support
             </Button>
           </div>
+
+          <Button
+            type="button"
+            onClick={handleCopyNumber}
+            variant="outline"
+            className="w-full"
+            size="sm"
+          >
+            <Copy className="w-4 h-4 mr-2" />
+            Copy WhatsApp Number ({WHATSAPP_NUMBER})
+          </Button>
         </div>
 
         <div className="bg-warning/10 border border-warning rounded-lg p-3">
