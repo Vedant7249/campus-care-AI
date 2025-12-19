@@ -48,11 +48,6 @@ export default function ReportIssuePage() {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-    
-    if (images.length + files.length > 5) {
-      toast.error('Maximum 5 images allowed');
-      return;
-    }
 
     for (const file of files) {
       const validation = validateImageFile(file);
@@ -276,7 +271,7 @@ export default function ReportIssuePage() {
                   </div>
 
                   <div>
-                    <FormLabel>Photos (Optional, max 5)</FormLabel>
+                    <FormLabel>Photos (Optional)</FormLabel>
                     <FormDescription>
                       Upload photos to help illustrate the issue. Images will be automatically compressed.
                     </FormDescription>
