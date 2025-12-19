@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,6 +15,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { storageService } from '@/services/storage';
 import { calculateIssuePriority, routeToDepartment } from '@/lib/ai-utils';
 import { compressImage, validateImageFile } from '@/lib/image-utils';
+import { detectUrgentIssue, type UrgentIssueDetection } from '@/lib/urgent-issue-detector';
+import UrgentIssueAlert from '@/components/issue/UrgentIssueAlert';
 import type { Issue, IssueCategory } from '@/types/types';
 
 const issueSchema = z.object({
@@ -32,6 +34,7 @@ export default function ReportIssuePage() {
   const [images, setImages] = useState<string[]>([]);
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
+  const [urgentIssue, setUrgentIssue] = useState<UrgentIssueDetection | null>(null);
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -45,6 +48,28 @@ export default function ReportIssuePage() {
       room: '',
     },
   });
+
+  // Watch form values for urgent issue detection
+  const watchedTitle = form.watch('title');
+  const watchedDescription = form.watch('description');
+  const watchedCategory = form.watch('category');
+
+  // Detect urgent issues when form values change
+  useEffect(() => {
+    if (watchedTitle || watchedDescription) {
+      const detection = detectUrgentIssue(
+        watchedTitle || '',
+        watchedDescription || '',
+        watchedCategory
+      );
+      
+      if (detection.isUrgent) {
+        setUrgentIssue(detection);
+      } else {
+        setUrgentIssue(null);
+      }
+    }
+  }, [watchedTitle, watchedDescription, watchedCategory]);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -147,6 +172,14 @@ export default function ReportIssuePage() {
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                {urgentIssue && urgentIssue.isUrgent && (
+                  <UrgentIssueAlert
+                    issueType={urgentIssue.issueType}
+                    message={urgentIssue.message}
+                    description={`${watchedTitle} - ${watchedDescription}`}
+                  />
+                )}
+
                 <FormField
                   control={form.control}
                   name="title"

@@ -8,7 +8,7 @@ CampusCare AI\n
 Use the provided logo image:086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png as the official application logo across all platforms (mobile and web).
 
 ### 1.3 Application Description
-A comprehensive mobile and web platform for reporting and resolving campus issues using AI-powered prioritization and geolocation technology. The platform enables students and staff to report campus problems and allows administrative staff to efficiently manage and resolve these issues. Integrated with Gemini AI to provide intelligent issue resolution suggestions.
+A comprehensive mobile and web platform for reporting and resolving campus issues using AI-powered prioritization and geolocation technology. The platform enables students and staff to report campus problems and allows administrative staff to efficiently manage and resolve these issues. Integrated with Gemini AI to provide intelligent issue resolution suggestions and automatic detection of physical infrastructure problems requiring emergency helpline support.
 
 ### 1.4 Platform Type
 - Mobile Application (iOS and Android)
@@ -21,7 +21,8 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Role-based access control (students, staff, administrators)
 - **Student Profile Deletion:**
   + Administrators can delete student profiles from the system
-  + Deletion process includes:\n    * Soft delete option: Deactivate account (set is_active to FALSE) while preserving historical data
+  + Deletion process includes:
+    * Soft delete option: Deactivate account (set is_active to FALSE) while preserving historical data
     * Hard delete option: Permanently remove user record and associated data
     * Confirmation dialog to prevent accidental deletion
     * Cascade handling: When deleting a student profile, system will handle related records (reported issues, notifications) according to defined rules
@@ -32,6 +33,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Issue submission with categorization:\n  + Equipment issues\n  + Safety concerns
   + Infrastructure problems
   + Cleanliness issues
+  + **Physical infrastructure emergencies (water leak, electricity issues, etc.)**
 - Geolocation integration for precise issue location
 - Photo/media attachment support
 \n### 2.3 AI-Powered Processing
@@ -41,13 +43,20 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Intelligent department routing
 - Issue classification and tagging
 - Gemini AI integration for generating issue resolution suggestions
-
-### 2.4 Issue Tracking
+- **AI-based physical problem detection:**
+  + Automatic identification of physical infrastructure issues (water leak, electricity problems, plumbing issues, etc.)
+  + Detection logic: When AI identifies issues that require physical intervention and cannot be resolved through software solutions
+  + Trigger conditions: Keywords detection (water leak, electricity loose, power outage, electrical fault, plumbing emergency, etc.)
+\n### 2.4 Issue Tracking
 - Real-time issue status updates
 - Push notifications for status changes
 - Issue history and timeline view
 - Gemini AI-powered solution recommendations displayed in track issue interface
 - AI-generated step-by-step resolution guidance
+- **Emergency helpline display for physical problems:**
+  + When AI detects physical infrastructure issues, display emergency contact options
+  + Helpline number: 7249522847\n  + WhatsApp redirect button for instant messaging support
+  + Clear messaging: 'This issue requires immediate physical assistance. Please contact our emergency helpline or connect via WhatsApp.'
 
 ### 2.5 Administrative Dashboard
 - Centralized issue management interface
@@ -55,11 +64,22 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Status update capabilities
 - Analytics and reporting tools
 - User management interface with student profile deletion functionality
+- Emergency helpline call logs and WhatsApp interaction tracking
 
 ### 2.6 Google Maps Integration
 - Interactive campus map\n- Issue location visualization
 - Navigation to issue locations
 - Reference link: https://share.google/jBWsGHW0PYUAb7WFo\n
+### 2.7 Emergency Contact Integration
+- **Helpline calling functionality:**
+  + Direct call button to emergency helpline: 7249522847
+  + Click-to-call feature on mobile devices
+  + Call logging for administrative tracking
+- **WhatsApp integration:**
+  + Redirect to WhatsApp with pre-filled message template
+  + WhatsApp link format: https://wa.me/917249522847?text=Hello, I need help with a campus issue
+  + Automatic issue details attachment (issue ID, category, location) in WhatsApp message
+
 ## 3. Technical Requirements
 
 ### 3.1 Frontend Technology
@@ -71,31 +91,40 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - AI algorithms for issue prioritization
 - Machine learning models for classification
 - Gemini AI API integration for issue resolution suggestions
+- **Natural Language Processing (NLP) for physical problem detection:**
+  + Keyword extraction and pattern matching
+  + Context analysis to identify emergency situations
+  + Classification model to distinguish AI-solvable vs. physical intervention issues
 
 ### 3.4 Third-party Services
 - Google Maps API for geolocation and mapping
 - Gemini AI API for intelligent problem-solving recommendations
-\n### 3.5 Security Measures
+- **WhatsApp Business API for messaging integration**
+- **Telephony API for call functionality (Twilio or native device calling)**
+
+### 3.5 Security Measures
 - Robust user data protection
 - Secure authentication protocols
-- Data encryption\n- Privacy compliance
-- Role-based access control for sensitive operations (including profile deletion)
+- Data encryption\n- Privacy compliance\n- Role-based access control for sensitive operations (including profile deletion)
 
 ### 3.6 Performance Requirements
 - Scalable architecture for large user base
 - Optimized real-time data synchronization
-- Fast response times\n\n### 3.7 Testing Requirements\n- Unit testing for all components
+- Fast response times\n- Emergency contact features with minimal latency
+
+### 3.7 Testing Requirements
+- Unit testing for all components
 - Integration testing\n- End-to-end testing
 - Performance testing
 - Security testing for deletion operations
+- **Emergency contact feature testing (call and WhatsApp redirect)**
 
 ### 3.8 Code Quality Standards
 - Clean code principles
 - SOLID principles adherence
 - Code documentation
 - Version control via GitHub
-
-## 4. Database Schema Design
+\n## 4. Database Schema Design
 
 ### 4.1 Database Technology Selection
 **Chosen Database:** PostgreSQL
@@ -122,18 +151,22 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 #### 4.2.2 Issues Table
 **Table Name:** issues
 
-**Fields:**\n- issue_id: UUID PRIMARY KEY
-- reporter_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- category: ENUM('equipment', 'safety', 'infrastructure', 'cleanliness') NOT NULL
+**Fields:**
+- issue_id: UUID PRIMARY KEY
+- reporter_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- category: ENUM('equipment', 'safety', 'infrastructure', 'cleanliness', 'physical_emergency') NOT NULL
 - title: VARCHAR(200) NOT NULL
 - description: TEXT NOT NULL
 - priority: ENUM('low', 'medium', 'high', 'critical')
 - status: ENUM('pending', 'in_progress', 'resolved', 'closed') DEFAULT 'pending'
 - location_latitude: DECIMAL(10, 8) NOT NULL
 - location_longitude: DECIMAL(11, 8) NOT NULL
-- location_description: VARCHAR(255)\n- assigned_department: VARCHAR(100)\n- assigned_to: UUID FOREIGN KEY REFERENCES users(user_id)
+- location_description: VARCHAR(255)\n- assigned_department: VARCHAR(100)
+- assigned_to: UUID FOREIGN KEY REFERENCES users(user_id)
+- **requires_physical_intervention: BOOLEAN DEFAULT FALSE**
+- **emergency_contact_displayed: BOOLEAN DEFAULT FALSE**
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - updated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-- resolved_at: TIMESTAMP\n\n**Indexes:** reporter_id, status, category, priority, created_at
+- resolved_at: TIMESTAMP\n\n**Indexes:** reporter_id, status, category, priority, created_at, requires_physical_intervention
 **Spatial Index:** location_latitude, location_longitude
 
 #### 4.2.3 Issue Media Table
@@ -152,12 +185,12 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 **Fields:**
 - update_id: UUID PRIMARY KEY
 - issue_id: UUID NOT NULL FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
-- updated_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- update_type: ENUM('status_change', 'comment', 'assignment', 'resolution') NOT NULL\n- previous_status: VARCHAR(50)
+- updated_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- update_type: ENUM('status_change', 'comment', 'assignment', 'resolution', 'emergency_contact') NOT NULL
+- previous_status: VARCHAR(50)
 - new_status: VARCHAR(50)
 - comment: TEXT
 - created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-
-**Indexes:** issue_id, created_at
+\n**Indexes:** issue_id, created_at
 
 #### 4.2.5 AI Solutions Table
 **Table Name:** ai_solutions
@@ -167,6 +200,7 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - issue_id: UUID NOT NULL FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
 - gemini_response: TEXT NOT NULL
 - solution_steps: JSONB\n- confidence_score: DECIMAL(3, 2)
+- **is_physical_problem: BOOLEAN DEFAULT FALSE**
 - generated_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 - is_helpful: BOOLEAN\n- feedback_comment: TEXT
 \n**Indexes:** issue_id, generated_at
@@ -184,14 +218,15 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 
 **Fields:**
 - notification_id: UUID PRIMARY KEY\n- user_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id) ON DELETE CASCADE\n- issue_id: UUID FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
-- notification_type: ENUM('status_update', 'assignment', 'resolution', 'comment') NOT NULL\n- message: TEXT NOT NULL\n- is_read: BOOLEAN DEFAULT FALSE\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+- notification_type: ENUM('status_update', 'assignment', 'resolution', 'comment', 'emergency_contact') NOT NULL
+- message: TEXT NOT NULL
+- is_read: BOOLEAN DEFAULT FALSE\n- created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 
 **Indexes:** user_id, is_read, created_at
 
 #### 4.2.8 User Deletion Audit Table
 **Table Name:** user_deletion_audit
-
-**Fields:**
+\n**Fields:**
 - audit_id: UUID PRIMARY KEY
 - deleted_user_id: UUID NOT NULL\n- deleted_user_email: VARCHAR(255) NOT NULL
 - deleted_user_role: VARCHAR(50) NOT NULL
@@ -199,6 +234,17 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - deleted_by: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- deletion_reason: TEXT
 - deleted_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 \n**Indexes:** deleted_user_id, deleted_by, deleted_at
+
+#### 4.2.9 Emergency Contact Logs Table
+**Table Name:** emergency_contact_logs
+\n**Fields:**
+- log_id: UUID PRIMARY KEY
+- issue_id: UUID NOT NULL FOREIGN KEY REFERENCES issues(issue_id) ON DELETE CASCADE
+- user_id: UUID NOT NULL FOREIGN KEY REFERENCES users(user_id)\n- contact_type: ENUM('phone_call', 'whatsapp') NOT NULL
+- contact_number: VARCHAR(20) DEFAULT '7249522847'
+- contact_timestamp: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+- issue_description_sent: TEXT
+\n**Indexes:** issue_id, user_id, contact_timestamp
 
 ### 4.3 Entity Relationships
 - Users (1) → Issues (Many): One user can report multiple issues
@@ -209,52 +255,60 @@ A comprehensive mobile and web platform for reporting and resolving campus issue
 - Users (1) → Notifications (Many): One user can receive multiple notifications
 - Issues (1) → Notifications (Many): One issue can trigger multiple notifications
 - Users (1) → User Deletion Audit (Many): One administrator can perform multiple deletion operations
+- **Issues (1) → Emergency Contact Logs (Many): One issue can trigger multiple emergency contact attempts**
+- **Users (1) → Emergency Contact Logs (Many): One user can make multiple emergency contact attempts**
 
 ### 4.4 Data Operations & Security
 \n#### 4.4.1CRUD Operations
 \n**Users:**
 - Create: Register new user with hashed password
 - Read: Retrieve user profile, authentication\n- Update: Modify user information, role changes
-- Delete: \n  + **Soft Delete (Recommended):** Set is_active to FALSE, record deleted_at timestamp and deleted_by administrator ID, preserve all historical data and relationships
-  + **Hard Delete (Permanent):** \n    * Create audit record in user_deletion_audit table before deletion
+- Delete:\n  + **Soft Delete (Recommended):** Set is_active to FALSE, record deleted_at timestamp and deleted_by administrator ID, preserve all historical data and relationships
+  + **Hard Delete (Permanent):**
+    * Create audit record in user_deletion_audit table before deletion
     * Handle cascade operations:\n      - Notifications: DELETE CASCADE (automatically removed)\n      - Issues reported by user: Keep issues but anonymize reporter (set reporter_id to system account)
-      - Issues assigned to user: Reassign to department or unassign
-    * Permanently remove user record from users table
+      - Issues assigned to user: Reassign to department or unassign\n    * Permanently remove user record from users table
   + Both operations require administrator authentication and confirmation
 
 **Issues:**
-- Create: Submit new issue with location and media\n- Read: View issue details, filter by status/category/priority
-- Update: Change status, assign to staff, update priority
-- Delete: Soft delete for resolved issues
-
-**AI Solutions:**
-- Create: Generate solution via Gemini AI when issue is tracked
-- Read: Display solution in track issue interface
+- Create: Submit new issue with location and media
+- Read: View issue details, filter by status/category/priority
+- Update: Change status, assign to staff, update priority, **mark requires_physical_intervention flag**
+- Delete: Soft delete for resolved issues\n\n**AI Solutions:**
+- Create: Generate solution via Gemini AI when issue is tracked, **detect physical problems and set is_physical_problem flag**
+- Read: Display solution in track issue interface, **show emergency contact options if physical problem detected**
 - Update: Record user feedback on solution helpfulness
 - Delete: Archive outdated solutions
 
+**Emergency Contact Logs:**
+- Create: Log each emergency contact attempt (phone call or WhatsApp)
+- Read: View contact history for issues and users
+- Update: Not applicable\n- Delete: Archive logs after retention period
+
 #### 4.4.2 Data Validation Rules
-- Email format validation (RFC 5322standard)
+- Email format validation (RFC 5322 standard)
 - Password minimum length: 8 characters
 - Phone number format validation
-- Location coordinates within valid range (latitude: -90 to 90, longitude: -180 to 180)\n- Non-null constraints on all required fields
+- Location coordinates within valid range (latitude: -90 to 90, longitude: -180 to 180)
+- Non-null constraints on all required fields
 - Enum value validation for category, priority, status, role
 - Deletion operation validation: Only administrators can delete student profiles
+- **Emergency contact number validation: Must be valid phone number format**
 
 #### 4.4.3 Security Measures
 - Password hashing using bcrypt (cost factor: 12)
 - Encryption of sensitive personal information (phone numbers) using AES-256
-- Row-level security policies for role-based access
-- SQL injection prevention through parameterized queries\n- Regular security audits and vulnerability scanning
+- Row-level security policies for role-based access\n- SQL injection prevention through parameterized queries\n- Regular security audits and vulnerability scanning
 - Deletion operation logging and audit trail
 - Two-factor confirmation for hard delete operations
+- **Emergency contact logs encryption and access control**
 
 ### 4.5 Implementation Steps
 
 #### Step 1: Database Creation
 ```sql
 CREATE DATABASE campuscare_db;
-CREATE EXTENSION IF NOT EXISTS'uuid-ossp';
+CREATE EXTENSION IF NOT EXISTS 'uuid-ossp';
 CREATE EXTENSION IF NOT EXISTS 'postgis';
 ```
 
@@ -267,7 +321,9 @@ CREATE EXTENSION IF NOT EXISTS 'postgis';
 6. Create ai_solutions table
 7. Create notifications table
 8. Create user_deletion_audit table
-\n#### Step 3: Set Up Indexes and Constraints
+9. **Create emergency_contact_logs table**
+
+#### Step 3: Set Up Indexes and Constraints
 - Create all primary key constraints
 - Create foreign key relationships
 - Add unique constraints\n- Create performance indexes
@@ -275,27 +331,65 @@ CREATE EXTENSION IF NOT EXISTS 'postgis';
 
 #### Step 4: Database Connection Configuration
 **Connection String Format:**
+```\npostgresql://username:password@host:port/campuscare_db?sslmode=require
 ```
-postgresql://username:password@host:port/campuscare_db?sslmode=require
-```
-\n**Environment Variables:**
+
+**Environment Variables:**
 - DB_HOST: Database server address
 - DB_PORT: 5432 (default PostgreSQL port)
 - DB_NAME: campuscare_db
 - DB_USER: Application database user
 - DB_PASSWORD: Encrypted password
-- DB_SSL: true\n
+- DB_SSL: true\n- **EMERGENCY_HELPLINE: 7249522847**
+- **WHATSAPP_NUMBER: 917249522847**\n
 #### Step 5: Migration Scripts
 - Use migration tools (e.g., Knex.js, Sequelize) for version-controlled schema changes
 - Maintain rollback scripts for each migration
 - Test migrations in staging environment before production deployment
 
-## 5. Deliverables
+## 5. AI Physical Problem Detection Logic
 
-### 5.1 Applications
-- Fully functional iOS mobile application\n- Fully functional Android mobile application
+### 5.1 Detection Workflow
+1. **Issue Submission:** User submits issue with description and category
+2. **AI Analysis:** Gemini AI analyzes issue description using NLP
+3. **Keyword Detection:** System checks for physical problem keywords:\n   - Water-related: water leak, pipe burst, flooding, plumbing issue, drainage problem
+   - Electricity-related: electricity loose, power outage, electrical fault, short circuit, wiring issue, no power
+   - Other physical: gas leak, structural damage, HVAC failure\n4. **Classification:** AI determines if issue requires physical intervention
+5. **Flag Setting:** Set requires_physical_intervention = TRUE in issues table
+6. **Emergency Contact Display:** Show helpline number and WhatsApp redirect option
+7. **Notification:** Send notification to user with emergency contact information
+8. **Logging:** Record emergency contact display in emergency_contact_logs table
+\n### 5.2 Emergency Contact UI Flow
+**Mobile App:**
+- Display prominent alert banner:'Emergency Physical Issue Detected'
+- Show two action buttons:
+  +'Call Helpline: 7249522847' (direct call)
+  + 'Contact via WhatsApp' (redirect to WhatsApp)
+- Include issue details in WhatsApp pre-filled message
+\n**Web App:**
+- Display modal dialog with emergency contact options
+- Provide clickable phone number (tel: link)\n- WhatsApp web redirect button
+- Copy number to clipboard option
+\n### 5.3 Gemini AI Prompt Template for Physical Problem Detection
+```
+Analyze the following campus issue and determine if it requires immediate physical intervention:
+
+Issue Title: [title]
+Issue Description: [description]
+Category: [category]
+
+Classify as:
+1. Physical Emergency (requires immediate helpline contact): water leak, electricity issues, gas leak, structural damage\n2. Standard Issue (can be resolved through normal workflow)\n\nProvide:\n- Classification: Physical Emergency / Standard Issue
+- Confidence Score: 0-1\n- Reasoning: Brief explanation\n- Recommended Action: If physical emergency, suggest contacting helpline 7249522847
+```
+
+## 6. Deliverables
+
+### 6.1 Applications
+- Fully functional iOS mobile application
+- Fully functional Android mobile application
 - Fully functional web application
-\n### 5.2 Documentation
+\n### 6.2 Documentation
 - User manual
 - Technical guide
 - API references
@@ -303,36 +397,42 @@ postgresql://username:password@host:port/campuscare_db?sslmode=require
 - Database schema documentation
 - Migration guide
 - Administrator guide (including student profile deletion procedures)
+- **Emergency contact integration guide**
+- **AI physical problem detection documentation**
 
-### 5.3 Source Code
+### 6.3 Source Code
 - Complete source code repository on GitHub
 - README with setup instructions
 - Code comments and documentation
 - Database migration scripts
-\n## 6. Design Style
-
-### 6.1 Brand Identity
-- Application logo: Use 086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
+\n## 7. Design Style\n
+### 7.1 Brand Identity
+- Application logo: Use086b114c1094ac63db89dcbf8ee63de8-removebg-preview.png
 - Logo placement: Top-left corner of navigation bar (mobile and web), splash screen, login/registration pages
-- Logo sizing: Maintain aspect ratio, recommended height40-48px for navigation, full-screen for splash\n\n### 6.2 Color Scheme
+- Logo sizing: Maintain aspect ratio, recommended height40-48px for navigation, full-screen for splash\n\n### 7.2 Color Scheme
 - Primary color: Professional blue (#2196F3) representing trust and technology
 - Secondary color: Fresh green (#4CAF50) for success states and positive actions
 - Accent color: Alert orange (#FF9800) for warnings and priority issues
-- Neutral colors: Clean whites and light grays for backgrounds
-
-### 6.3 Visual Elements
+- **Emergency color: Urgent red (#F44336) for physical emergency alerts and helpline buttons**
+- Neutral colors: Clean whites and light grays for backgrounds\n
+### 7.3 Visual Elements
 - Modern card-based layout for issue display
 - Clear iconography for issue categories
 - Status badges with color coding (pending, in-progress, resolved)\n- Smooth transitions and micro-interactions
 - AI solution display with highlighted step-by-step guidance
 - Confirmation dialogs for critical operations (profile deletion) with clear warning indicators
-
-### 6.4 Layout Design
+- **Emergency alert banners with red background and white text**
+- **Prominent call-to-action buttons for helpline and WhatsApp (red background, white icons)**
+- **Phone and WhatsApp icons for emergency contact options**
+\n### 7.4 Layout Design
 - Mobile: Bottom navigation with key sections (Report, Track, Profile)\n- Web: Sidebar navigation for administrative dashboard
 - Responsive grid layout adapting to different screen sizes
 - Clear visual hierarchy with prominent call-to-action buttons
 - Dedicated AI solution panel in track issue interface
 - Administrative user management interface with search, filter, and deletion controls
+- **Emergency contact section in issue tracking interface (displayed when physical problem detected)**
+- **Floating action button for quick emergency contact access**
 
-## 7. External Resources
-- Google Maps Integration: https://share.google/jBWsGHW0PYUAb7WFo
+## 8. External Resources
+- Google Maps Integration: https://share.google/jBWsGHW0PYUAb7WFo\n- **Emergency Helpline: 7249522847**
+- **WhatsApp Contact: https://wa.me/917249522847**
