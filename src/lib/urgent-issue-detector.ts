@@ -111,7 +111,7 @@ export function detectUrgentIssue(
 }
 
 export const EMERGENCY_HELPLINE = '7249522847';
-export const WHATSAPP_NUMBER = '917249522847'; // Include country code (91 for India)
+export const WHATSAPP_NUMBER = '7249522847';
 
 export function getWhatsAppLink(issueType: string, description: string): string {
   const message = encodeURIComponent(
@@ -125,7 +125,7 @@ export function getWhatsAppLink(issueType: string, description: string): string 
     // Mobile: Try to open WhatsApp app directly
     return `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${message}`;
   } else {
-    // Desktop: Use wa.me web link
+    // Desktop: Use wa.me web link (as specified: https://wa.me/7249522847)
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
   }
 }
