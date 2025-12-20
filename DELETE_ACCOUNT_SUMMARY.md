@@ -68,7 +68,7 @@ The account deletion feature has been successfully added to CampusCare AI.
 ### Confirmation Dialog
 
 ```
-┌─────────────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────┐
 │ ⚠️ Are you absolutely sure?                             │
 ├─────────────────────────────────────────────────────────┤
 │                                                          │
