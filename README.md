@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Welcome to Your Miaoda Project
 Miaoda Application Link URL
     URL:https://medo.dev/projects/app-87kybxnduewx
@@ -376,3 +377,6 @@ For detailed troubleshooting, see `IMPLEMENTATION_GUIDE.md`.
 ---
 
 **Ready to deploy?** Follow the setup guide in `QUICK_START.md` to get started! 🚀
+=======
+# campus-care-AI
+>>>>>>> be6be7cd4f32908116c1eef07145c0798832ddb0
