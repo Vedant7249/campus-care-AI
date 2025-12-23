@@ -1,7 +1,4 @@
-<<<<<<< HEAD
-# Welcome to Your Miaoda Project
-Miaoda Application Link URL
-    URL:https://medo.dev/projects/app-87kybxnduewx
+
 
 # CampusCare AI Platform
 
